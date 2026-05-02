@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital craft — Фрилансер</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; }
+    .hero-bg { background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%); }
+    .card-hover { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    .card-hover:hover { transform: translateY(-15px) scale(1.03); box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4); }
+    .section { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
+    .section.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="bg-zinc-950 text-white">
+
+  <!-- Навигация -->
+  <nav class="fixed top-0 w-full bg-zinc-950/80 backdrop-blur-md z-50 border-b border-zinc-800">
+    <div class="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
+      <h1 class="text-2xl font-bold">Digital craft<span class="text-violet-500">.</span></h1>
+      <div class="flex gap-8 text-sm">
+        <a href="#about" class="hover:text-violet-400 transition">Обо мне</a>
+        <a href="#services" class="hover:text-violet-400 transition">Услуги</a>
+        <a href="#portfolio" class="hover:text-violet-400 transition">Портфолио</a>
+        <a href="#contact" class="hover:text-violet-400 transition">Контакты</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-bg min-h-screen flex items-center pt-20">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-6xl md:text-7xl font-bold mb-6 leading-tight">
+        Создаю сайты,<br>от которых <span class="text-violet-500">вау</span>
+      </h2>
+      <p class="text-xl text-zinc-400 mb-10 max-w-2xl mx-auto">
+        Фрилансер • Веб-дизайн и разработка • 5+ лет опыта
+      </p>
+      <button onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})" 
+              class="bg-violet-600 hover:bg-violet-700 px-10 py-4 rounded-2xl text-lg font-medium transition">
+        Давай работать вместе
+      </button>
+    </div>
+  </section>
+
+  <!-- Обо мне -->
+  <section id="about" class="section py-24 bg-zinc-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold mb-12 text-center">Обо мне</h2>
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <img src="https://picsum.photos/600/700" alt="Фото" class="rounded-3xl shadow-2xl">
+        </div>
+        <div>
+          <p class="text-lg text-zinc-300 leading-relaxed">
+            Привет! Я фрилансер, специализируюсь на создании современных и продающих сайтов. 
+            Делаю красиво, быстро и удобно для пользователей.
+          </p>
+          <div class="mt-10 grid grid-cols-3 gap-6 text-center">
+            <div><div class="text-4xl font-bold text-violet-500">50+</div><div class="text-sm text-zinc-500">Проектов</div></div>
+            <div><div class="text-4xl font-bold text-violet-500">98%</div><div class="text-sm text-zinc-500">Клиентов довольны</div></div>
+            <div><div class="text-4xl font-bold text-violet-500">5</div><div class="text-sm text-zinc-500">Лет опыта</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Услуги + Вкладки -->
+  <section id="services" class="section py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold mb-12 text-center">Услуги</h2>
+      
+      <div class="flex justify-center gap-4 mb-10" id="tabs">
+        <button onclick="switchTab(0)" class="tab-btn active px-8 py-3 rounded-2xl bg-zinc-800">Landing Page</button>
+        <button onclick="switchTab(1)" class="tab-btn px-8 py-3 rounded-2xl bg-zinc-800">Корпоративный сайт</button>
+        <button onclick="switchTab(2)" class="tab-btn px-8 py-3 rounded-2xl bg-zinc-800">Интернет-магазин</button>
+      </div>
+
+      <div id="tab-content" class="text-center">
+        <h3 class="text-3xl font-semibold mb-4">Лендинг под ключ</h3>
+        <p class="text-zinc-400 max-w-xl mx-auto">Современный продающий одностраничный сайт с анимациями, формой и адаптивом.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Портфолио -->
+  <section id="portfolio" class="section py-24 bg-zinc-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold mb-12 text-center">Портфолио</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="card-hover bg-zinc-800 rounded-3xl overflow-hidden">
+          <img src="https://picsum.photos/id/20/600/400" class="w-full h-64 object-cover">
+          <div class="p-6">
+            <h4 class="font-semibold text-xl">Магазин мебели</h4>
+            <p class="text-zinc-400 text-sm">Next.js + анимации</p>
+          </div>
+        </div>
+        <!-- Повтори карточки по желанию -->
+        <div class="card-hover bg-zinc-800 rounded-3xl overflow-hidden">
+          <img src="https://picsum.photos/id/1015/600/400" class="w-full h-64 object-cover">
+          <div class="p-6">
+            <h4 class="font-semibold text-xl">Портфолио дизайнера</h4>
+            <p class="text-zinc-400 text-sm">Framer Motion</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section id="contact" class="section py-24">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="text-5xl font-bold mb-8">Давай сделаем что-то крутое</h2>
+      <a href="https://kwork.ru/user/digital_craft404" class="inline-block bg-white text-black px-12 py-6 rounded-3xl text-xl font-medium hover:scale-105 transition">
+        Написать мне
+      </a>
+      <p class="mt-8 text-zinc-500">Открою секрет сайт создан для портфолио а также ИМЯ и ИНФА кроме сыллки на к ворк не мое</p>
+    </div>
+  </section>
+
+  <script>
+    // Анимация появления при скролле
+    function observeSections() {
+      const sections = document.querySelectorAll('.section');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      sections.forEach(section => observer.observe(section));
+    }
+
+    // Переключение вкладок
+    function switchTab(n) {
+      const contents = [
+        `<h3 class="text-3xl font-semibold mb-4">Лендинг под ключ</h3><p class="text-zinc-400">Современный продающий сайт с анимациями.</p>`,
+        `<h3 class="text-3xl font-semibold mb-4">Корпоративный сайт</h3><p class="text-zinc-400">Многостраничный сайт для компании.</p>`,
+        `<h3 class="text-3xl font-semibold mb-4">Интернет-магазин</h3><p class="text-zinc-400">С корзиной и удобным оформлением.</p>`
+      ];
+      
+      document.getElementById('tab-content').innerHTML = contents[n];
+      
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === n);
+        btn.classList.toggle('bg-violet-600', i === n);
+        btn.classList.toggle('bg-zinc-800', i !== n);
+      });
+    }
+
+    // Инициализация
+    window.onload = () => {
+      observeSections();
+      switchTab(0); // первая вкладка активна
+    };
+  </script>
+</body>
+</html>
